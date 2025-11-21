@@ -1,0 +1,29 @@
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Model & checkpoint downloads (keep local only)
+model/
+open_clip_model.safetensors
+*.safetensors
+*.pt
+
+# Logs & temp
+*.log
+*.tmp
+
+# Hugging Face caches
+huggingface/
+.cache/

@@ -38,6 +38,19 @@ pip install -r requirements.txt
 
 > First run downloads large checkpoints (FaceCLIP encoder ~3GB, open_clip weights ~1.7GB + ~10GB, UNet weights). Ensure sufficient disk & network.
 
+### Required Base Code
+This slim node package expects the original FaceCLIP code (the `core/` module providing `core.face_clip.face_clip`) to be importable. You have two options:
+
+1. Clone original repo alongside slim nodes:
+```bash
+cd custom_nodes
+git clone https://github.com/bytedance/FaceCLIP.git FaceCLIP
+git clone https://github.com/<your_user>/FaceCLIP-ComfyUI.git FaceCLIP_ComfyUI  # rename to avoid dash
+```
+2. Vendor required `core/` subtree into this slim package (copy the `core/face_clip` directory and any dependencies).
+
+If you only clone the slim package, imports like `from core.face_clip.face_clip import FaceCLIP_L_G_Wrapper` will fail.
+
 ## Nodes
 ### 1. FaceCLIP Encode (Image+Text)
 Inputs:
@@ -86,6 +99,7 @@ If CUDA missing, tests skip gracefully.
 - CUDA only (mixed precision & bfloat16 paths assumed).
 - Multi-face batching not tuned; best with single face per prompt.
 - No CPU fallback; implementing would require dtype & performance adjustments.
+- Requires original FaceCLIP repo or vendored `core/` code present for Python imports.
 
 ## Attribution
 Original research & base code: https://github.com/bytedance/FaceCLIP
